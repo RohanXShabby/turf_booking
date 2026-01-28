@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-background: #F4F7F5;
+    --color-foreground: #022c22;
+    --color-accent: #15803d;
+    --color-muted-foreground: color-mix(in srgb, var(--color-foreground) 60%, transparent);
+    --color-card-bg: #ffffff;
+    --color-card-border: color-mix(in srgb, var(--color-foreground) 8%, transparent);
+    --color-link: var(--color-accent);
+    --color-success: #15803d;
+    --color-warning: #d97706;
+    --color-error: #dc2626;
+    --color-info: #0284c7;
+  }
+
+  .dark {
+    --color-background: #010A05;
+    --color-foreground: #ecfdf5;
+    --color-accent: #22c55e;
+    --color-muted-foreground: color-mix(in srgb, var(--color-foreground) 65%, transparent);
+    --color-card-bg: #051a10;
+    --color-card-border: color-mix(in srgb, var(--color-foreground) 12%, transparent);
+    --color-link: #4ade80;
+    --color-success: #4ade80;
+    --color-warning: #fbbf24;
+    --color-error: #f87171;
+    --color-info: #38bdf8;
+  }
+}
