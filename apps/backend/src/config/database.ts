@@ -7,7 +7,7 @@ const connectDB = async (): Promise<void> => {
 
     const conn = await mongoose.connect(mongoURI);
 
-    logger.info(`MongoDB Connected: ${conn.connection.host}`);
+    logger.info(`MongoDB Connected: ${conn.connection.host}/${conn.connection.name}`);
 
     // Handle connection events
     mongoose.connection.on('error', (err) => {

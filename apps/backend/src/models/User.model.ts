@@ -12,6 +12,9 @@ export interface IUser extends Document {
   isEmailVerified: boolean;
   isPhoneVerified: boolean;
   isActive: boolean;
+  emailVerificationToken?: string;
+  emailVerificationExpiry?: Date;
+  refreshToken?: string;
   lastLogin?: Date;
   createdAt: Date;
   updatedAt: Date;
@@ -63,6 +66,9 @@ const userSchema = new Schema<IUser>(
       type: Boolean,
       default: true
     },
+    emailVerificationToken: String,
+    emailVerificationExpiry: Date,
+    refreshToken: String,
     lastLogin: {
       type: Date
     }
@@ -87,7 +93,6 @@ userSchema.methods.comparePassword = async function (candidatePassword: string):
 };
 
 // Indexes
-userSchema.index({ email: 1 });
 userSchema.index({ role: 1 });
 userSchema.index({ isActive: 1 });
 

@@ -1,37 +1,54 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
+import { View, Text, TouchableOpacity, KeyboardAvoidingView, Platform, ScrollView, Alert } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useAuth } from '@/src/context/AuthContext';
 import { Button } from '@/src/components/common/Button';
 import { Input } from '@/src/components/common/Input';
+import { Ionicons } from '@expo/vector-icons';
 
 export default function RegisterScreen() {
     const router = useRouter();
     const { register, isLoading } = useAuth();
-    const [name, setName] = useState('');
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
-    const [confirmPassword, setConfirmPassword] = useState('');
-    const [errors, setErrors] = useState<{ name?: string; email?: string; password?: string; confirmPassword?: string }>({});
+
+    const [formData, setFormData] = useState({
+        name: '',
+        email: '',
+        password: '',
+        confirmPassword: '',
+    });
+
+    const [errors, setErrors] = useState<Record<string, string>>({});
+
+    const handleChange = (name: string, value: string) => {
+        setFormData(prev => ({ ...prev, [name]: value }));
+        // Clear error when user starts typing
+        if (errors[name]) {
+            setErrors(prev => {
+                const newErrors = { ...prev };
+                delete newErrors[name];
+                return newErrors;
+            });
+        }
+    };
 
     const validate = () => {
-        const newErrors: { name?: string; email?: string; password?: string; confirmPassword?: string } = {};
+        const newErrors: Record<string, string> = {};
 
-        if (!name.trim()) newErrors.name = 'Name is required';
+        if (!formData.name.trim()) newErrors.name = 'Full name is required';
 
-        if (!email.trim()) {
-            newErrors.email = 'Email is required';
-        } else if (!/\S+@\S+\.\S+/.test(email)) {
-            newErrors.email = 'Email is invalid';
+        if (!formData.email.trim()) {
+            newErrors.email = 'Email address is required';
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+            newErrors.email = 'Please enter a valid email address';
         }
 
-        if (!password) {
+        if (!formData.password) {
             newErrors.password = 'Password is required';
-        } else if (password.length < 6) {
-            newErrors.password = 'Password must be at least 6 characters';
+        } else if (formData.password.length < 8) {
+            newErrors.password = 'Password must be at least 8 characters';
         }
 
-        if (password !== confirmPassword) {
+        if (formData.password !== formData.confirmPassword) {
             newErrors.confirmPassword = 'Passwords do not match';
         }
 
@@ -43,12 +60,16 @@ export default function RegisterScreen() {
         if (!validate()) return;
 
         try {
-            // Assuming register function exists in useAuth
-            // await register(name, email, password);
-            console.log('Registering...', { name, email, password });
-            router.replace('/(tabs)');
+            await register(formData.name, formData.email, formData.password);
+            Alert.alert(
+                'Registration Successful',
+                'Account created! Please verify your email before logging in.',
+                [{ text: 'OK', onPress: () => router.replace('/(auth)/login') }]
+            );
         } catch (error: any) {
             console.error('Registration error:', error);
+            const errorMessage = error?.response?.data?.message || 'Something went wrong. Please try again.';
+            Alert.alert('Registration Failed', errorMessage);
         }
     };
 
@@ -60,68 +81,91 @@ export default function RegisterScreen() {
             <ScrollView
                 contentContainerStyle={{ flexGrow: 1 }}
                 className="bg-background"
+                showsVerticalScrollIndicator={false}
             >
-                <View className="flex-1 justify-center p-6">
-                    <View className="mb-8">
-                        <Text className="text-4xl font-bold text-foreground mb-2">
+                <View className="flex-1 justify-center p-8">
+                    {/* Header Section */}
+                    <View className="mb-10 items-center">
+                        <View className="w-20 h-20 bg-accent rounded-3xl items-center justify-center mb-6 shadow-lg shadow-accent/20">
+                            <Ionicons name="football" size={40} color="white" />
+                        </View>
+                        <Text className="text-3xl font-bold text-foreground mb-2 text-center">
                             Create Account
                         </Text>
-                        <Text className="text-lg text-muted-foreground">
-                            Join us to book your favorite turfs
+                        <Text className="text-base text-muted-foreground text-center px-4">
+                            Start booking the best turfs in your city today!
                         </Text>
                     </View>
 
-                    <View className="space-y-4">
+                    {/* Form Section */}
+                    <View className="space-y-1">
                         <Input
                             label="Full Name"
-                            value={name}
-                            onChangeText={setName}
-                            placeholder="Enter your name"
+                            value={formData.name}
+                            onChangeText={(text) => handleChange('name', text)}
+                            placeholder="John Doe"
+                            leftIcon="person-outline"
                             error={errors.name}
                         />
 
                         <Input
-                            label="Email"
-                            value={email}
-                            onChangeText={setEmail}
-                            placeholder="Enter your email"
+                            label="Email Address"
+                            value={formData.email}
+                            onChangeText={(text) => handleChange('email', text)}
+                            placeholder="john.doe@example.com"
                             keyboardType="email-address"
                             autoCapitalize="none"
+                            leftIcon="mail-outline"
                             error={errors.email}
                         />
 
                         <Input
                             label="Password"
-                            value={password}
-                            onChangeText={setPassword}
-                            placeholder="Create a password"
+                            value={formData.password}
+                            onChangeText={(text) => handleChange('password', text)}
+                            placeholder="••••••••"
                             secureTextEntry
+                            leftIcon="lock-closed-outline"
                             error={errors.password}
                         />
 
                         <Input
                             label="Confirm Password"
-                            value={confirmPassword}
-                            onChangeText={setConfirmPassword}
-                            placeholder="Confirm your password"
+                            value={formData.confirmPassword}
+                            onChangeText={(text) => handleChange('confirmPassword', text)}
+                            placeholder="••••••••"
                             secureTextEntry
+                            leftIcon="lock-closed-outline"
                             error={errors.confirmPassword}
                         />
                     </View>
 
-                    <View className="mt-8">
+                    {/* Submit Button */}
+                    <View className="mt-6">
                         <Button
-                            title={isLoading ? 'Creating Account...' : 'Sign Up'}
+                            title="Sign Up"
                             onPress={handleRegister}
-                            disabled={isLoading}
+                            loading={isLoading}
+                            size="large"
                         />
                     </View>
 
-                    <View className="flex-row justify-center mt-8">
-                        <Text className="text-muted-foreground">Already have an account? </Text>
+                    {/* Footer Links */}
+                    <View className="flex-row justify-center mt-8 items-center">
+                        <Text className="text-muted-foreground text-sm">
+                            Already have an account?{' '}
+                        </Text>
                         <TouchableOpacity onPress={() => router.push('/(auth)/login')}>
-                            <Text className="text-accent font-semibold">Sign In</Text>
+                            <Text className="text-accent font-bold text-sm">Sign In</Text>
                         </TouchableOpacity>
+                    </View>
+
+                    <View className="mt-10 px-6">
+                        <Text className="text-xs text-muted-foreground text-center leading-4">
+                            By signing up, you agree to our{' '}
+                            <Text className="text-accent underline">Terms of Service</Text> and{' '}
+                            <Text className="text-accent underline">Privacy Policy</Text>
+                        </Text>
                     </View>
                 </View>
             </ScrollView>

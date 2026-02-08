@@ -22,14 +22,13 @@ export interface User {
   avatar?: string;
   isEmailVerified: boolean;
   isPhoneVerified: boolean;
-  token: string
 }
 
 export interface AuthResponse {
   success: boolean;
   message: string;
   data?: {
-    token: string;
+    accessToken: string;
     refreshToken?: string;
     user: User;
   };

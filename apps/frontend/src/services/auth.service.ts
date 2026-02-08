@@ -10,8 +10,8 @@ export const authService = {
 
   async login(credentials: LoginCredentials): Promise<AuthResponse> {
     const response = await apiService.post<AuthResponse>(API_ENDPOINTS.AUTH.LOGIN, credentials);
-    if (response.data?.token) {
-      await AsyncStorage.setItem('authToken', response.data.token);
+    if (response.data?.accessToken) {
+      await AsyncStorage.setItem('authToken', response.data.accessToken);
       await AsyncStorage.setItem('user', JSON.stringify(response.data.user));
     }
     return response;
@@ -28,8 +28,8 @@ export const authService = {
 
   async refreshToken(): Promise<AuthResponse> {
     const response = await apiService.post<AuthResponse>(API_ENDPOINTS.AUTH.REFRESH_TOKEN);
-    if (response.data?.token) {
-      await AsyncStorage.setItem('authToken', response.data.token);
+    if (response.data?.accessToken) {
+      await AsyncStorage.setItem('authToken', response.data.accessToken);
     }
     return response;
   },

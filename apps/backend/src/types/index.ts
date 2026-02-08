@@ -1,9 +1,8 @@
-import { Request as ExpressRequest } from 'express';
-export { ExpressRequest as Request };
+import type { Request as ExpressRequest, Response as ExpressResponse } from 'express';
+export type { ExpressRequest as Request, ExpressResponse as Response };
 
 import { JwtPayload } from 'jsonwebtoken';
 
-// Extended Request interface with user
 export interface AuthRequest extends ExpressRequest {
   user?: {
     id: string;
@@ -15,10 +14,8 @@ export interface AuthRequest extends ExpressRequest {
 // User Roles
 export enum UserRole {
   USER = 'user',
-  TURF_OWNER = 'turf_owner',
-  MODERATOR = 'moderator',
-  ADMIN = 'admin',
-  SUB_ADMIN = 'sub_admin'
+  OWNER = 'owner',
+  SUPER_ADMIN = 'super_admin'
 }
 
 // JWT Payload

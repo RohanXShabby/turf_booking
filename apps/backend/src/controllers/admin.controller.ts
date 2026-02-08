@@ -1,7 +1,6 @@
 import { Response } from 'express';
 import { AuthRequest, ApiResponse } from '@/types';
 
-// Placeholder controllers - implement full logic
 export const getAllUsers = async (req: AuthRequest, res: Response): Promise<void> => {
   res.status(200).json({ success: true, message: 'Get all users endpoint' } as ApiResponse);
 };

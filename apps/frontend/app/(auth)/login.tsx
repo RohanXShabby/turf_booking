@@ -1,30 +1,30 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
+import { View, Text, TouchableOpacity, KeyboardAvoidingView, Platform, ScrollView, Alert } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useAuth } from '@/src/context/AuthContext';
 import { Button } from '@/src/components/common/Button';
 import { Input } from '@/src/components/common/Input';
+import { Ionicons } from '@expo/vector-icons';
 
 export default function LoginScreen() {
   const router = useRouter();
   const { login, isLoading } = useAuth();
+
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
+  const [errors, setErrors] = useState<Record<string, string>>({});
 
   const validate = () => {
-    const newErrors: { email?: string; password?: string } = {};
+    const newErrors: Record<string, string> = {};
 
     if (!email.trim()) {
-      newErrors.email = 'Email is required';
-    } else if (!/\S+@\S+\.\S+/.test(email)) {
-      newErrors.email = 'Email is invalid';
+      newErrors.email = 'Email address is required';
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      newErrors.email = 'Please enter a valid email address';
     }
 
     if (!password) {
       newErrors.password = 'Password is required';
-    } else if (password.length < 6) {
-      newErrors.password = 'Password must be at least 6 characters';
     }
 
     setErrors(newErrors);
@@ -39,6 +39,8 @@ export default function LoginScreen() {
       router.replace('/(tabs)');
     } catch (error: any) {
       console.error('Login error:', error);
+      const errorMessage = error?.response?.data?.message || 'Invalid email or password. Please try again.';
+      Alert.alert('Login Failed', errorMessage);
     }
   };
 
@@ -50,59 +52,78 @@ export default function LoginScreen() {
       <ScrollView
         contentContainerStyle={{ flexGrow: 1 }}
         className="bg-background"
+        showsVerticalScrollIndicator={false}
       >
-        <View className="flex-1 justify-center p-6">
-          <View className="mb-12">
-            <Text className="text-4xl font-bold text-foreground mb-2">
+        <View className="flex-1 justify-center p-8">
+          {/* Header Section */}
+          <View className="mb-10 items-center">
+            <View className="w-20 h-20 bg-accent rounded-3xl items-center justify-center mb-6 shadow-lg shadow-accent/20">
+              <Ionicons name="football" size={40} color="white" />
+            </View>
+            <Text className="text-3xl font-bold text-foreground mb-2 text-center">
               Welcome Back
             </Text>
-            <Text className="text-lg text-muted-foreground">
-              Sign in to continue
+            <Text className="text-base text-muted-foreground text-center px-4">
+              Sign in to continue booking your favorite turfs
             </Text>
           </View>
 
-          <View className="mb-4">
+          {/* Form Section */}
+          <View className="space-y-1">
             <Input
-              label="Email"
+              label="Email Address"
               value={email}
-              onChangeText={setEmail}
-              placeholder="Enter your email"
+              onChangeText={(text) => {
+                setEmail(text);
+                if (errors.email) setErrors(prev => ({ ...prev, email: '' }));
+              }}
+              placeholder="john.doe@example.com"
               keyboardType="email-address"
               autoCapitalize="none"
+              leftIcon="mail-outline"
               error={errors.email}
             />
-          </View>
 
-          <View className="mb-6">
             <Input
               label="Password"
               value={password}
-              onChangeText={setPassword}
-              placeholder="Enter your password"
+              onChangeText={(text) => {
+                setPassword(text);
+                if (errors.password) setErrors(prev => ({ ...prev, password: '' }));
+              }}
+              placeholder="••••••••"
               secureTextEntry
+              leftIcon="lock-closed-outline"
               error={errors.password}
             />
           </View>
 
           <TouchableOpacity
-            onPress={() => router.push('/')}
-            className="self-end mb-8"
+            onPress={() => router.push('/(auth)/forgot-password')}
+            className="self-end mb-8 py-2"
           >
-            <Text className="text-accent font-semibold">
+            <Text className="text-accent font-bold text-sm">
               Forgot Password?
             </Text>
           </TouchableOpacity>
 
-          <Button
-            title={isLoading ? 'Signing in...' : 'Sign In'}
-            onPress={handleLogin}
-            disabled={isLoading}
-          />
+          {/* Submit Button */}
+          <View className="">
+            <Button
+              title="Sign In"
+              onPress={handleLogin}
+              loading={isLoading}
+              size="large"
+            />
+          </View>
 
-          <View className="flex-row justify-center mt-8">
-            <Text className="text-muted-foreground">Don't have an account? </Text>
-            <TouchableOpacity onPress={() => router.push('/')}>
-              <Text className="text-accent font-semibold">Sign Up</Text>
+          {/* Footer Links */}
+          <View className="flex-row justify-center mt-8 items-center">
+            <Text className="text-muted-foreground text-sm">
+              Don't have an account?{' '}
+            </Text>
+            <TouchableOpacity onPress={() => router.push('/(auth)/register')}>
+              <Text className="text-accent font-bold text-sm">Sign Up</Text>
             </TouchableOpacity>
           </View>
         </View>

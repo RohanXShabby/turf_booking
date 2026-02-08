@@ -42,7 +42,7 @@ export default function RootLayout() {
               <Stack
                 screenOptions={{
                   headerShown: false,
-                  contentStyle: { backgroundColor: '#EFEEEA' },
+                  contentStyle: { backgroundColor: '#EFEEEA', paddingTop: 20 },
                 }}
               >
                 <Stack.Screen name="(auth)" options={{ headerShown: false }} />
@@ -65,7 +65,7 @@ export default function RootLayout() {
                   options={{ presentation: 'card', headerShown: true }}
                 />
               </Stack>
-              <StatusBar style="auto" />
+              <StatusBar style='dark' />
             </SocketProvider>
           </AuthProvider>
         </ThemeProvider>

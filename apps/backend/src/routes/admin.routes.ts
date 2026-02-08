@@ -14,7 +14,7 @@ import { UserRole } from '@/types';
 const router = Router();
 
 router.use(authenticate);
-router.use(authorize(UserRole.ADMIN, UserRole.SUB_ADMIN));
+router.use(authorize(UserRole.SUPER_ADMIN));
 
 router.get('/dashboard/stats', getDashboardStats);
 router.get('/users', getAllUsers);
@@ -22,6 +22,6 @@ router.get('/users/:id', getUserById);
 router.put('/users/:id/status', updateUserStatus);
 router.get('/venues', getAllVenues);
 router.get('/bookings', getAllBookings);
-router.put('/settings', authorize(UserRole.ADMIN), updateSystemSettings);
+router.put('/settings', authorize(UserRole.SUPER_ADMIN), updateSystemSettings);
 
 export default router;

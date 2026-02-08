@@ -14,7 +14,6 @@ router.get('/search', searchVenues);
 router.get('/:id', getVenueById);
 router.get('/:id/availability', getVenueAvailability);
 
-// Protected routes
 router.use(authenticate);
 
 export default router;

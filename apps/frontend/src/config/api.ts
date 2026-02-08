@@ -1,7 +1,7 @@
 // API Configuration
 export const API_CONFIG = {
   BASE_URL: __DEV__
-    ? 'http://localhost:5000/api/v1'
+    ? 'http://192.168.31.91:5000/api/v1'
     : 'https://your-production-api.com/api/v1',
   TIMEOUT: 30000,
   HEADERS: {

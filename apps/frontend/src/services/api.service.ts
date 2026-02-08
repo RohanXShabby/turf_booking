@@ -68,6 +68,10 @@ class ApiService {
     const response = await this.client.delete<T>(url, config);
     return response.data;
   }
+
+  getBaseUrl(): string {
+    return API_CONFIG.BASE_URL;
+  }
 }
 
 export const apiService = new ApiService();

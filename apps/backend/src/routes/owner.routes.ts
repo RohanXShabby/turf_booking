@@ -15,7 +15,7 @@ import { validate } from '@middleware/validation.middleware';
 const router = Router();
 
 router.use(authenticate);
-router.use(authorize(UserRole.TURF_OWNER));
+router.use(authorize(UserRole.OWNER));
 
 router.post(
   '/venues',

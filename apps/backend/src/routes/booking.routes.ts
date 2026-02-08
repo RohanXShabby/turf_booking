@@ -6,10 +6,10 @@ import {
   getUserBookings,
   cancelBooking,
   updateBookingStatus
-} from '@controllers/booking.controller';
-import { authenticate, authorize } from '@middleware/auth.middleware';
-import { UserRole } from '@/types';
-import { validate } from '@middleware/validation.middleware';
+} from '../controllers/booking.controller';
+import { authenticate, authorize } from '../middleware/auth.middleware';
+import { UserRole } from '../types';
+import { validate } from '../middleware/validation.middleware';
 
 const router = Router();
 

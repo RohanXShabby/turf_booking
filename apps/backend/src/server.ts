@@ -1,9 +1,11 @@
+import dotenv from 'dotenv';
+dotenv.config();
+
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import compression from 'compression';
 import morgan from 'morgan';
-import dotenv from 'dotenv';
 import { createServer } from 'http';
 import { Server } from 'socket.io';
 
@@ -22,9 +24,6 @@ import groupMatchRoutes from '@routes/groupMatch.routes';
 import reviewRoutes from '@routes/review.routes';
 import adminRoutes from '@routes/admin.routes';
 import ownerRoutes from '@routes/owner.routes';
-
-// Load environment variables
-dotenv.config();
 
 const app = express();
 const httpServer = createServer(app);
@@ -72,7 +71,6 @@ app.use(`/api/${API_VERSION}/reviews`, reviewRoutes);
 app.use(`/api/${API_VERSION}/admin`, adminRoutes);
 app.use(`/api/${API_VERSION}/owner`, ownerRoutes);
 
-// Socket.IO for real-time updates
 io.on('connection', (socket) => {
   logger.info(`Client connected: ${socket.id}`);
 
