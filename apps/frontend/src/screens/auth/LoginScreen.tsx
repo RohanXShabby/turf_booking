@@ -22,7 +22,6 @@ export const LoginScreen: React.FC = () => {
 
     try {
       await login(email, password);
-      // Navigation handled by auth context
     } catch (err: any) {
       setError(err.message || 'Login failed');
     } finally {
