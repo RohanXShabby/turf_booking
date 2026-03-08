@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, SafeAreaView, Platform, StatusBar } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import { useLocalSearchParams, useRouter, Stack } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { venueService } from '@/src/services/venue.service';
@@ -53,36 +53,20 @@ export default function ArenaDetailScreen() {
         );
     }
 
-    // Prepare amenities data based on venue data
-    const amenitiesMap: Record<string, {name: string, icon: any}> = {
-      'wifi': { name: 'Free WiFi', icon: 'wifi' },
-      'parking': { name: 'Parking', icon: 'car' },
-      'showers': { name: 'Showers', icon: 'water' },
-      'lockers': { name: 'Lockers', icon: 'lock-closed' },
-      'canteen': { name: 'Canteen', icon: 'fast-food' },
-    };
-
-    // Default icons if sport is available
-    const sportsIcons: Record<string, any> = {
-      'football': 'football',
-      'cricket': 'baseball',
-      'basketball': 'basketball',
-    };
-
     return (
         <View className="flex-1 bg-background">
             <Stack.Screen options={{ headerShown: false }} />
-            
-            <ScrollView 
-              className="flex-1" 
-              showsVerticalScrollIndicator={false}
-              contentContainerStyle={{ paddingBottom: 160 }}
+
+            <ScrollView
+                className="flex-1"
+                showsVerticalScrollIndicator={false}
+                contentContainerStyle={{ paddingBottom: 160 }}
             >
                 {/* Header Section */}
-                <ArenaHeader 
-                  imageUri={venue.images?.[0]} 
-                  isFavorite={isFavorite}
-                  onToggleFavorite={() => setIsFavorite(!isFavorite)}
+                <ArenaHeader
+                    imageUri={venue.images?.[0]}
+                    isFavorite={isFavorite}
+                    onToggleFavorite={() => setIsFavorite(!isFavorite)}
                 />
 
                 <View className="px-6 -mt-4 bg-background pt-8 rounded-t-[32px]">
@@ -92,13 +76,13 @@ export default function ArenaDetailScreen() {
                             {venue.name || 'Arena Name'}
                         </Text>
                         <View className="flex-row items-center gap-2">
-                           <View className="flex-row items-center bg-accent/10 px-2 py-0.5 rounded-md">
-                              <Ionicons name="star" size={14} color="#fbbf24" />
-                              <Text className="ml-1 text-sm font-black text-accent">{venue.rating || '4.8'}</Text>
-                           </View>
-                           <Text className="text-sm font-bold text-muted-foreground tracking-tight underline decoration-muted-foreground/30">
-                              (120 Reviews)
-                           </Text>
+                            <View className="flex-row items-center bg-accent/10 px-2 py-0.5 rounded-md">
+                                <Ionicons name="star" size={14} color="#fbbf24" />
+                                <Text className="ml-1 text-sm font-black text-accent">{venue.rating || '4.8'}</Text>
+                            </View>
+                            <Text className="text-sm font-bold text-muted-foreground tracking-tight underline decoration-muted-foreground/30">
+                                (120 Reviews)
+                            </Text>
                         </View>
                     </View>
 
@@ -122,18 +106,18 @@ export default function ArenaDetailScreen() {
 
                     {/* Specialties / Sports */}
                     <View className="mb-8 px-1">
-                         <Text className="text-lg font-black text-foreground/90 mb-4 tracking-tight">Available For</Text>
-                         <View className="flex-row gap-2 flex-wrap">
+                        <Text className="text-lg font-black text-foreground/90 mb-4 tracking-tight">Available For</Text>
+                        <View className="flex-row gap-2 flex-wrap">
                             {venue.sports?.map((sport: string) => (
-                                <Badge 
-                                  key={sport} 
-                                  label={sport.charAt(0).toUpperCase() + sport.slice(1)} 
-                                  variant="secondary"
-                                  className="h-10 px-5 rounded-2xl bg-muted/30 border-0"
-                                  labelClasses="text-sm font-black tracking-tight text-foreground/80"
+                                <Badge
+                                    key={sport}
+                                    label={sport.charAt(0).toUpperCase() + sport.slice(1)}
+                                    variant="secondary"
+                                    className="h-10 px-5 rounded-2xl bg-muted/30 border-0"
+                                    labelClasses="text-sm font-black tracking-tight text-foreground/80"
                                 />
                             ))}
-                         </View>
+                        </View>
                     </View>
 
                     {/* Amenities */}
@@ -157,17 +141,17 @@ export default function ArenaDetailScreen() {
                     </View>
 
                     {/* Ratings Section */}
-                    <RatingsSummary 
-                      rating={venue.rating || 4.8} 
-                      totalReviews={120} 
+                    <RatingsSummary
+                        rating={venue.rating || 4.8}
+                        totalReviews={120}
                     />
                 </View>
             </ScrollView>
 
             {/* Bottom Booking Bar */}
-            <BookingBottomBar 
-              price={`₹${venue.pricing?.basePrice || '40.00'}`} 
-              onBookNow={() => router.push(`/booking/${id}` as any)}
+            <BookingBottomBar
+                price={`₹${venue.pricing?.basePrice || '40.00'}`}
+                onBookNow={() => router.push(`/booking/${id}` as any)}
             />
         </View>
     );

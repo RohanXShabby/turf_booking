@@ -122,7 +122,10 @@ app.use(errorHandler);
 
 // Start server
 httpServer.listen(PORT, () => {
-  logger.info(`Server running in ${process.env.NODE_ENV || 'development'} mode on port ${PORT}`);
+  const networkIp = process.env.HOST_IP || '127.0.0.1';
+  logger.info(`Server running in ${process.env.NODE_ENV || 'development'} mode`);
+  logger.info(`- Local:   http://localhost:${PORT}`);
+  logger.info(`- Network: http://${networkIp}:${PORT}`);
 });
 
 export { io };

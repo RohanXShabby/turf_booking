@@ -1,0 +1,66 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: turf-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+
+  backend:
+    build:
+      context: ./apps/backend
+    container_name: turf-backend
+    ports:
+      - "5000:5000"
+    environment:
+      - MONGODB_URI=mongodb://mongodb:27017/turf_booking
+      - PORT=5000
+      - NODE_ENV=development
+      - JWT_SECRET=secretkey_0210
+      - JWT_REFRESH_SECRET=refresh_secretkey_8899
+      - FRONTEND_URL=http://${HOST_IP}:19006,http://${HOST_IP}:8081
+    depends_on:
+      - mongodb
+    volumes:
+      - ./apps/backend:/app
+      - /app/node_modules
+
+  admin:
+    build:
+      context: ./apps/admin
+    container_name: turf-admin
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://${HOST_IP}:5000/api/v1
+    depends_on:
+      - backend
+    volumes:
+      - ./apps/admin:/app
+      - /app/node_modules
+
+  frontend:
+    build:
+      context: ./apps/frontend
+    container_name: turf-frontend
+    ports:
+      - "8081:8081"
+      - "19000:19000"
+      - "19001:19001"
+      - "19002:19002"
+      - "19006:19006"
+    environment:
+      - EXPO_DEVTOOLS_LISTEN_ADDRESS=0.0.0.0
+      - REACT_NATIVE_PACKAGER_HOSTNAME=${HOST_IP}
+      - API_URL=http://${HOST_IP}:5000/api/v1
+    depends_on:
+      - backend
+    volumes:
+      - ./apps/frontend:/app
+      - /app/node_modules
+
+volumes:
+  mongodb_data:

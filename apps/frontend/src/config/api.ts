@@ -1,7 +1,9 @@
+import { ENV } from './env';
+
 // API Configuration
 export const API_CONFIG = {
   BASE_URL: __DEV__
-    ? 'http://192.168.31.91:5000/api/v1'
+    ? `http://${ENV.HOST_IP}:5000/api/v1`
     : 'https://your-production-api.com/api/v1',
   TIMEOUT: 30000,
   HEADERS: {

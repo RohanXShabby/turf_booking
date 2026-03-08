@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, Platform, StatusBar } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Button } from '@/components/ui/button';
+import { Button } from '../ui/button';
 import { cn } from '@/src/lib/utils';
 
 interface BookingBottomBarProps {
@@ -24,8 +24,8 @@ export function BookingBottomBar({ price, onBookNow, className }: BookingBottomB
               <Text className="text-xs font-semibold text-muted-foreground">/ hr</Text>
             </View>
           </View>
-          
-          <Button 
+
+          <Button
             className="flex-1 rounded-2xl bg-accent shadow-lg shadow-accent/20 h-16"
             label="Book Now"
             labelClasses="text-lg font-black tracking-tight"

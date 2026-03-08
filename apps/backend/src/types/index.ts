@@ -15,7 +15,11 @@ export interface AuthRequest extends ExpressRequest {
 export enum UserRole {
   USER = 'user',
   OWNER = 'owner',
-  SUPER_ADMIN = 'super_admin'
+  SUPER_ADMIN = 'super_admin',
+  MODERATOR = 'moderator',
+  ADMIN = 'admin',
+  TURF_OWNER = 'turf_owner',
+  SUB_ADMIN = 'sub_admin'
 }
 
 // JWT Payload
