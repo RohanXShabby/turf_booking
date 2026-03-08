@@ -25,7 +25,7 @@ export function ArenaHeader({ imageUri, isFavorite, onToggleFavorite, className 
       />
       
       {/* Overlay for better button visibility */}
-      <View className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/40 to-transparent" />
+      <View className="absolute inset-x-0 top-0 h-24 bg-linear-to-b from-black/40 to-transparent" />
 
       <View 
         style={{ paddingTop: Math.max(insets.top, 16) }} 
@@ -61,7 +61,7 @@ export function ArenaHeader({ imageUri, isFavorite, onToggleFavorite, className 
       
       {/* Bottom curved mask style - simple representation with a view */}
       <View 
-        className="absolute bottom-[-1px] left-0 right-0 h-8 bg-background" 
+        className="absolute -bottom-px left-0 right-0 h-8 bg-background" 
         style={{ borderTopLeftRadius: 32, borderTopRightRadius: 32 }}
       />
     </View>

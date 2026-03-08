@@ -4,9 +4,9 @@ import { JWTPayload, UserRole } from '@/types';
 export const generateToken = (id: string, email: string, role: UserRole): string => {
   return jwt.sign(
     { id, email, role },
-    process.env.JWT_SECRET || '',
+    process.env.JWT_SECRET || 'secret',
     {
-      expiresIn: process.env.JWT_EXPIRE || '7d'
+      expiresIn: (process.env.JWT_EXPIRE as any) || '7d'
     }
   );
 };
@@ -14,9 +14,9 @@ export const generateToken = (id: string, email: string, role: UserRole): string
 export const generateRefreshToken = (id: string): string => {
   return jwt.sign(
     { id },
-    process.env.JWT_REFRESH_SECRET || '',
+    process.env.JWT_REFRESH_SECRET || 'refresh_secret',
     {
-      expiresIn: process.env.JWT_REFRESH_EXPIRE || '30d'
+      expiresIn: (process.env.JWT_REFRESH_EXPIRE as any) || '30d'
     }
   );
 };
