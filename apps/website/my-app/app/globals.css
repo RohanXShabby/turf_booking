@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #d4ff00;
+  --color-on-primary: #000000;
+  --color-background: #111111;
+  --color-foreground: #ffffff;
+  --color-muted: #888888;
+  
+  /* Surfaces & Glass */
+  --color-surface: #1a1c15;
+  --color-surface-glass: rgba(255, 255, 255, 0.05);
+  --color-surface-bright: #222222;
+  
+  /* Borders */
+  --color-outline: rgba(255, 255, 255, 0.1);
+  --color-outline-primary: rgba(212, 255, 0, 0.2);
+  
+  --spacing-dash: 100px;
+  
+  /* Next.js Fonts Variables */
+  --font-display: var(--font-space-grotesk);
+  --font-body: var(--font-manrope);
+
+  --radius-xs: 0.125rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-card: 1.25rem;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    margin: 0;
+  }
+}
+
+@layer utilities {
+  .text-outline {
+    -webkit-text-stroke: 1px white;
+    color: transparent;
+  }
+  
+  .glass {
+    @apply bg-black/40 backdrop-blur-xl;
+  }
+
+  .hero-dash {
+    @apply w-dash h-1 bg-primary mb-2;
+  }
+  
+  .vertical-divider {
+    @apply w-px h-24 bg-white/20;
+  }
+
+  .italic-title {
+    @apply text-primary italic tracking-tighter;
+  }
+}
