@@ -16,8 +16,8 @@ interface ButtonProps {
   disabled?: boolean;
   loading?: boolean;
   icon?: React.ReactNode;
-  style?: string;
-  textStyle?: string;
+  style?: string | number | ViewStyle;
+  textStyle?: string | number | TextStyle;
 }
 
 export const Button: React.FC<ButtonProps> = ({

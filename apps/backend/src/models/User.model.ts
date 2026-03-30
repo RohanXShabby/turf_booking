@@ -14,6 +14,8 @@ export interface IUser extends Document {
   isActive: boolean;
   emailVerificationToken?: string;
   emailVerificationExpiry?: Date;
+  passwordResetToken?: string;
+  passwordResetExpiry?: Date;
   refreshToken?: string;
   lastLogin?: Date;
   createdAt: Date;
@@ -68,6 +70,8 @@ const userSchema = new Schema<IUser>(
     },
     emailVerificationToken: String,
     emailVerificationExpiry: Date,
+    passwordResetToken: String,
+    passwordResetExpiry: Date,
     refreshToken: String,
     lastLogin: {
       type: Date

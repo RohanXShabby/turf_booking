@@ -1,7 +1,8 @@
 import { Router } from 'express';
 import { body } from 'express-validator';
-import { register, login, refreshToken, logout, verifyEmail } from '@controllers/auth.controller';
+import { register, login, refreshToken, logout, verifyEmail, forgotPassword, resetPassword, changePassword } from '@controllers/auth.controller';
 import { validate } from '@middleware/validation.middleware';
+import { authenticate } from '@middleware/auth.middleware';
 
 const router = Router();
 
@@ -30,5 +31,30 @@ router.post(
 router.post('/refresh-token', refreshToken);
 router.post('/logout', logout);
 router.get('/verify-email/:token', verifyEmail);
+
+router.post(
+  '/forgot-password',
+  [body('email').isEmail().normalizeEmail().withMessage('Valid email is required')],
+  validate,
+  forgotPassword
+);
+
+router.post(
+  '/reset-password/:token',
+  [body('password').isLength({ min: 8 }).withMessage('Password must be at least 8 characters')],
+  validate,
+  resetPassword
+);
+
+router.post(
+  '/change-password',
+  authenticate,
+  [
+    body('currentPassword').notEmpty().withMessage('Current password is required'),
+    body('newPassword').isLength({ min: 8 }).withMessage('New password must be at least 8 characters')
+  ],
+  validate,
+  changePassword
+);
 
 export default router;

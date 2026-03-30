@@ -58,4 +58,26 @@
   .italic-title {
     @apply text-primary italic tracking-tighter;
   }
+
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Hide scrollbar for IE, Edge and Firefox */
+  .no-scrollbar {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+
+  @keyframes pulse-slow {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.1); }
+  }
+  @keyframes spin-slow {
+    from { transform: translateY(-50%) translateX(50%) rotate(0deg); }
+    to { transform: translateY(-50%) translateX(50%) rotate(360deg); }
+  }
+  .animate-pulse-slow { animation: pulse-slow 8s infinite ease-in-out; }
+  .animate-spin-slow { animation: spin-slow 20s infinite linear; }
 }

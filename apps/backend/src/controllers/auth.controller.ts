@@ -1,7 +1,7 @@
 import { Response } from 'express';
 import bcrypt from 'bcryptjs';
 import crypto from 'crypto';
-import { AuthRequest, ApiResponse } from '@/types';
+import { AuthRequest, ApiResponse, UserRole } from '@/types';
 import User from '@models/User.model';
 import { generateToken, generateRefreshToken } from '@utils/jwt';
 import logger from '@utils/logger';
@@ -158,6 +158,78 @@ export const login = async (req: AuthRequest, res: Response): Promise<void> => {
     res.status(500).json({
       success: false,
       message: 'An error occurred during login'
+    } as ApiResponse);
+  }
+};
+
+/**
+ * Change password (logged in)
+ * POST /api/auth/change-password
+ */
+export const changePassword = async (req: AuthRequest, res: Response): Promise<void> => {
+  try {
+    const { currentPassword, newPassword } = req.body;
+    const userId = req.user?.id;
+
+    if (!userId) {
+      res.status(401).json({
+        success: false,
+        message: 'Not authenticated'
+      } as ApiResponse);
+      return;
+    }
+
+    if (!currentPassword || !newPassword) {
+      res.status(400).json({
+        success: false,
+        message: 'Current and new passwords are required'
+      } as ApiResponse);
+      return;
+    }
+
+    if (newPassword.length < 8) {
+      res.status(400).json({
+        success: false,
+        message: 'New password must be at least 8 characters long'
+      } as ApiResponse);
+      return;
+    }
+
+    // Find user by id and include password
+    const user = await User.findById(userId).select('+password');
+    if (!user) {
+      res.status(404).json({
+        success: false,
+        message: 'User not found'
+      } as ApiResponse);
+      return;
+    }
+
+    // Verify current password
+    const isPasswordValid = await bcrypt.compare(currentPassword, user.password);
+    if (!isPasswordValid) {
+      res.status(401).json({
+        success: false,
+        message: 'Current password is incorrect'
+      } as ApiResponse);
+      return;
+    }
+
+    // Update password
+    user.password = newPassword;
+    await user.save();
+
+    logger.info(`Password changed for user: ${user.email}`);
+
+    res.status(200).json({
+      success: true,
+      message: 'Password changed successfully'
+    } as ApiResponse);
+  } catch (error) {
+    logger.error('Change password error:', error);
+    res.status(500).json({
+      success: false,
+      message: 'An error occurred while changing password'
     } as ApiResponse);
   }
 };
@@ -319,6 +391,117 @@ export const verifyEmail = async (req: AuthRequest, res: Response): Promise<void
     res.status(500).json({
       success: false,
       message: 'An error occurred during email verification'
+    } as ApiResponse);
+  }
+};
+
+export const forgotPassword = async (req: AuthRequest, res: Response): Promise<void> => {
+  try {
+    const { email } = req.body;
+
+    if (!email) {
+      res.status(400).json({
+        success: false,
+        message: 'Please provide an email address'
+      } as ApiResponse);
+      return;
+    }
+
+    const user = await User.findOne({ email: email.toLowerCase() });
+    if (!user) {
+      // For security reasons, don't reveal if user exists
+      res.status(200).json({
+        success: true,
+        message: 'If an account with that email exists, a reset link has been sent.'
+      } as ApiResponse);
+      return;
+    }
+
+    // Generate reset token
+    const resetToken = crypto.randomBytes(32).toString('hex');
+    const resetExpiry = new Date(Date.now() + 1 * 60 * 60 * 1000); // 1 hour
+
+    // Save to user
+    user.passwordResetToken = resetToken;
+    user.passwordResetExpiry = resetExpiry;
+    await user.save();
+
+    // In development, log the token
+    logger.info(`Password reset requested for ${user.email}. Token: ${resetToken}`);
+    console.log(`[PASSWORD RESET] For user: ${user.email}, URL: http://localhost:3000/reset-password/${resetToken}`);
+
+    // TODO: Send actual email
+    // await NotificationService.sendPasswordResetEmail(user.email, resetToken);
+
+    res.status(200).json({
+      success: true,
+      message: 'If an account with that email exists, a reset link has been sent.'
+    } as ApiResponse);
+  } catch (error) {
+    logger.error('Forgot password error:', error);
+    res.status(500).json({
+      success: false,
+      message: 'An error occurred while processing password reset request'
+    } as ApiResponse);
+  }
+};
+
+export const resetPassword = async (req: AuthRequest, res: Response): Promise<void> => {
+  try {
+    const { token } = req.params;
+    const { password } = req.body;
+
+    if (!token || !password) {
+      res.status(400).json({
+        success: false,
+        message: 'Token and new password are required'
+      } as ApiResponse);
+      return;
+    }
+
+    if (password.length < 8) {
+      res.status(400).json({
+        success: false,
+        message: 'Password must be at least 8 characters long'
+      } as ApiResponse);
+      return;
+    }
+
+
+    const user = await User.findOne({
+      passwordResetToken: token,
+      passwordResetExpiry: { $gt: new Date() }
+    });
+
+    if (!user) {
+      res.status(400).json({
+        success: false,
+        message: 'Invalid or expired reset token'
+      } as ApiResponse);
+      return;
+    }
+
+    // Update password (pre-save hook will hash it)
+    user.password = password;
+    user.passwordResetToken = undefined;
+    user.passwordResetExpiry = undefined;
+    await user.save();
+
+    // Logout all sessions by clearing refresh token
+    user.refreshToken = undefined;
+    await user.save();
+
+    logger.info(`Password successfully reset for user: ${user.email}`);
+
+    res.status(200).json({
+      success: true,
+      message: 'Password successfully reset. You can now log in with your new password.'
+    } as ApiResponse);
+  } catch (error) {
+    logger.error('Reset password error:', error);
+    res.status(500).json({
+      success: false,
+      message: 'An error occurred during password reset'
     } as ApiResponse);
   }
 };
