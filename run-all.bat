@@ -71,7 +71,7 @@ echo ------------------------------------------------------
 echo ✅ SYSTEM IS LIVE! (Ctrl+Click to open)
 echo.
 echo 🛡️  ADMIN PANEL:  http://!HOST_IP!:3000
-echo 🔌  BACKEND API:  http://!HOST_IP!:5000/api/v1/health
+echo 🔌  BACKEND API:  http://!HOST_IP!:5000/health
 if "!DEVICE_FOUND!"=="true" (
     echo 📱  MOBILE APP:   Opening on your USB device...
 ) else (

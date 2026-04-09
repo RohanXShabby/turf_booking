@@ -10,6 +10,7 @@ import { createServer } from 'http';
 import { Server } from 'socket.io';
 
 import connectDB from '@config/database';
+import corsOptions from '@config/cors';
 import { errorHandler } from '@middleware/errorHandler';
 import { notFoundHandler } from '@middleware/notFoundHandler';
 import logger from '@utils/logger';
@@ -27,29 +28,9 @@ import ownerRoutes from '@routes/owner.routes';
 
 const app = express();
 const httpServer = createServer(app);
-const rawFrontend = process.env.FRONTEND_URL || '*';
-const allowedOrigins = rawFrontend === '*' ? ['*'] : rawFrontend.split(',').map(s => s.trim());
-
-// In development, also allow common dev origins (Expo/dev server and local frontend IP)
-if (process.env.NODE_ENV !== 'production' && !allowedOrigins.includes('*')) {
-  const devDefaults = ['http://localhost:19006', 'http://192.168.31.91:8081', 'http://localhost:8081'];
-  devDefaults.forEach((o) => {
-    if (!allowedOrigins.includes(o)) allowedOrigins.push(o);
-  });
-}
 
 const io = new Server(httpServer, {
-  cors: {
-    origin: (origin, callback) => {
-      if (!origin) return callback(null, true);
-      if (allowedOrigins.includes('*') || allowedOrigins.includes(origin)) {
-        return callback(null, true);
-      }
-      return callback(new Error('Origin not allowed by CORS'), false);
-    },
-    methods: ['GET', 'POST'],
-    credentials: true
-  }
+  cors: corsOptions
 });
 
 const PORT = process.env.PORT || 5000;
@@ -59,16 +40,7 @@ connectDB();
 
 // Middleware
 app.use(helmet());
-app.use(cors({
-  origin: (origin, callback) => {
-    if (!origin) return callback(null, true);
-    if (allowedOrigins.includes('*') || allowedOrigins.includes(origin)) {
-      return callback(null, true);
-    }
-    return callback(new Error('Origin not allowed by CORS'), false);
-  },
-  credentials: true
-}));
+app.use(cors(corsOptions));
 app.use(compression());
 app.use(morgan('combined'));
 app.use(express.json({ limit: '10mb' }));

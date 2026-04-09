@@ -42,25 +42,25 @@ services:
       - ./apps/admin:/app
       - /app/node_modules
 
-  frontend:
-    build:
-      context: ./apps/frontend
-    container_name: turf-frontend
-    ports:
-      - "8081:8081"
-      - "19000:19000"
-      - "19001:19001"
-      - "19002:19002"
-      - "19006:19006"
-    environment:
-      - EXPO_DEVTOOLS_LISTEN_ADDRESS=0.0.0.0
-      - REACT_NATIVE_PACKAGER_HOSTNAME=${HOST_IP}
-      - API_URL=http://${HOST_IP}:5000/api/v1
-    depends_on:
-      - backend
-    volumes:
-      - ./apps/frontend:/app
-      - /app/node_modules
+#   frontend:
+#     build:
+#       context: ./apps/frontend
+#     container_name: turf-frontend
+#     ports:
+#       - "8081:8081"
+#       - "19000:19000"
+#       - "19001:19001"
+#       - "19002:19002"
+#       - "19006:19006"
+#     environment:
+#       - EXPO_DEVTOOLS_LISTEN_ADDRESS=0.0.0.0
+#       - REACT_NATIVE_PACKAGER_HOSTNAME=${HOST_IP}
+#       - API_URL=http://${HOST_IP}:5000/api/v1
+#     depends_on:
+#       - backend
+#     volumes:
+#       - ./apps/frontend:/app
+#       - /app/node_modules
 
 volumes:
   mongodb_data:
