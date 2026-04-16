@@ -1,56 +1,86 @@
 import { Response } from 'express';
 import { Request, ApiResponse } from '@/types';
-
-// Sample data for initial integration
-const SAMPLE_VENUES = [
-  {
-    id: '1',
-    name: 'Green Field Arena',
-    location: { address: 'Sector 62, Noida', city: 'Noida' },
-    sports: ['Football', 'Cricket'],
-    rating: 4.5,
-    pricing: { basePrice: 1200 },
-    images: ['https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&q=80&w=500']
-  },
-  {
-    id: '2',
-    name: 'Blue Sky Turf',
-    location: { address: 'Indirapuram, Ghaziabad', city: 'Ghaziabad' },
-    sports: ['Football'],
-    rating: 4.2,
-    pricing: { basePrice: 1000 },
-    images: ['https://images.unsplash.com/photo-1459865264687-595d652de67e?auto=format&fit=crop&q=80&w=500']
-  }
-];
+import Venue from '@models/Venue.model';
 
 export const getVenues = async (req: Request, res: Response): Promise<void> => {
-  res.status(200).json({
-    success: true,
-    message: 'Venues fetched successfully',
-    data: SAMPLE_VENUES
-  } as ApiResponse);
+  try {
+    const venues = await Venue.find({ status: 'active' }).populate('owner', 'name email');
+    res.status(200).json({
+      success: true,
+      message: 'Venues fetched successfully',
+      data: venues
+    } as ApiResponse);
+  } catch (error: any) {
+    res.status(500).json({
+      success: false,
+      message: 'Error fetching venues',
+      error: error.message
+    } as ApiResponse);
+  }
 };
 
 export const getVenueById = async (req: Request, res: Response): Promise<void> => {
-  const { id } = req.params;
-  const venue = SAMPLE_VENUES.find(v => v.id === id);
-  if (venue) {
-    res.status(200).json({ success: true, data: venue } as ApiResponse);
-  } else {
-    res.status(404).json({ success: false, message: 'Venue not found' } as ApiResponse);
+  try {
+    const { id } = req.params;
+    const venue = await Venue.findById(id).populate('owner', 'name email');
+    if (venue) {
+      res.status(200).json({ success: true, data: venue } as ApiResponse);
+    } else {
+      res.status(404).json({ success: false, message: 'Venue not found' } as ApiResponse);
+    }
+  } catch (error: any) {
+    res.status(500).json({
+      success: false,
+      message: 'Error fetching venue',
+      error: error.message
+    } as ApiResponse);
   }
 };
 
 export const searchVenues = async (req: Request, res: Response): Promise<void> => {
-  res.status(200).json({ success: true, data: SAMPLE_VENUES } as ApiResponse);
+  try {
+    const { query, city, sport } = req.query;
+    const filter: any = { status: 'active' };
+    
+    if (query) {
+      filter.name = { $regex: query, $options: 'i' };
+    }
+    if (city) {
+      filter['location.city'] = { $regex: city, $options: 'i' };
+    }
+    if (sport) {
+      filter.sports = { $in: [sport] };
+    }
+
+    const venues = await Venue.find(filter).populate('owner', 'name email');
+    res.status(200).json({ success: true, data: venues } as ApiResponse);
+  } catch (error: any) {
+    res.status(500).json({
+      success: false,
+      message: 'Error searching venues',
+      error: error.message
+    } as ApiResponse);
+  }
 };
 
 export const getVenueAvailability = async (req: Request, res: Response): Promise<void> => {
-  res.status(200).json({
-    success: true,
-    data: [
-      { startTime: '06:00', endTime: '07:00', isAvailable: true, price: 1000 },
-      { startTime: '07:00', endTime: '08:00', isAvailable: false, price: 1000 }
-    ]
-  } as ApiResponse);
+  try {
+    const { id } = req.params;
+    const venue = await Venue.findById(id);
+    if (!venue) {
+      res.status(404).json({ success: false, message: 'Venue not found' } as ApiResponse);
+      return;
+    }
+    res.status(200).json({
+      success: true,
+      data: venue.timeSlots
+    } as ApiResponse);
+  } catch (error: any) {
+    res.status(500).json({
+      success: false,
+      message: 'Error fetching availability',
+      error: error.message
+    } as ApiResponse);
+  }
 };
+

@@ -14,6 +14,7 @@ import corsOptions from '@config/cors';
 import { errorHandler } from '@middleware/errorHandler';
 import { notFoundHandler } from '@middleware/notFoundHandler';
 import logger from '@utils/logger';
+import { seedDeveloperAccount } from '@utils/seed';
 
 // Import routes
 import authRoutes from '@routes/auth.routes';
@@ -36,7 +37,9 @@ const io = new Server(httpServer, {
 const PORT = process.env.PORT || 5000;
 
 // Connect to MongoDB
-connectDB();
+connectDB().then(() => {
+  seedDeveloperAccount();
+});
 
 // Middleware
 app.use(helmet());

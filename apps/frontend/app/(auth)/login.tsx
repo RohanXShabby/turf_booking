@@ -108,13 +108,29 @@ export default function LoginScreen() {
           </TouchableOpacity>
 
           {/* Submit Button */}
-          <View className="">
+          <View className="space-y-4">
             <Button
               title="Sign In"
               onPress={handleLogin}
               loading={isLoading}
               size="large"
             />
+
+            {__DEV__ && (
+              <TouchableOpacity
+                onPress={async () => {
+                  try {
+                    await login('rohan@test.com', 'Rohan@12345');
+                    router.replace('/(tabs)');
+                  } catch (error) {
+                    Alert.alert('Dev Login Failed', 'Check backend or credentials');
+                  }
+                }}
+                className="w-full py-4 border border-dashed border-accent/50 rounded-xl items-center bg-accent/5"
+              >
+                <Text className="text-accent font-bold">Login as Developer</Text>
+              </TouchableOpacity>
+            )}
           </View>
 
           {/* Footer Links */}

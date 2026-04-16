@@ -23,19 +23,23 @@ export default function TabLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: '#FE7743', // Accent
-        tabBarInactiveTintColor: '#4A4A4A', // Muted foreground approx
+        tabBarActiveTintColor: '#15803d', // Accent Green
+        tabBarInactiveTintColor: '#94a3b8', // Slate 400
         tabBarStyle: {
           borderTopWidth: 1,
-          borderTopColor: '#e0e0e0', // card-border approx
-          backgroundColor: '#EFEEEA', // background
-          paddingBottom: 5,
-          paddingTop: 5,
-          height: 60,
+          borderTopColor: '#f1f5f9',
+          backgroundColor: '#ffffff',
+          height: 80,
+          paddingBottom: 25,
+          paddingTop: 10,
+          elevation: 0,
+          shadowOpacity: 0,
         },
         tabBarLabelStyle: {
-          fontSize: 12,
-          fontWeight: '600',
+          fontSize: 11,
+          fontWeight: '900',
+          textTransform: 'uppercase',
+          letterSpacing: 0.5,
         },
       }}
     >
@@ -49,11 +53,11 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="saved"
         options={{
-          title: 'Explore',
+          title: 'Saved',
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="search" size={size} color={color} />
+            <Ionicons name="heart" size={size} color={color} />
           ),
         }}
       />

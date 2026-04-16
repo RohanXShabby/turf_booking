@@ -5,6 +5,7 @@ import { AuthRequest, ApiResponse, UserRole } from '@/types';
 import User from '@models/User.model';
 import { generateToken, generateRefreshToken } from '@utils/jwt';
 import logger from '@utils/logger';
+import NotificationService from '@services/notification.service';
 
 // POST /api/auth/register
 export const register = async (req: AuthRequest, res: Response): Promise<void> => {
@@ -109,7 +110,6 @@ export const login = async (req: AuthRequest, res: Response): Promise<void> => {
       return;
     }
 
-    /* Commmneted out to avoid 403 error during development
     if (!user.isEmailVerified) {
       res.status(403).json({
         success: false,
@@ -117,7 +117,6 @@ export const login = async (req: AuthRequest, res: Response): Promise<void> => {
       } as ApiResponse);
       return;
     }
-    */
 
     // Verify password
     const isPasswordValid = await bcrypt.compare(password, user.password);
@@ -147,7 +146,9 @@ export const login = async (req: AuthRequest, res: Response): Promise<void> => {
         user: {
           id: user._id,
           email: user.email,
-          name: user.name
+          name: user.name,
+          role: user.role,
+          avatar: user.avatar
         },
         accessToken,
         refreshToken
@@ -262,7 +263,7 @@ export const refreshToken = async (req: AuthRequest, res: Response): Promise<voi
     }
 
     // Find user
-    const user = await User.findById(decoded.userId);
+    const user = await User.findById(decoded.id);
     if (!user) {
       res.status(401).json({
         success: false,
@@ -426,17 +427,30 @@ export const forgotPassword = async (req: AuthRequest, res: Response): Promise<v
     user.passwordResetExpiry = resetExpiry;
     await user.save();
 
-    // In development, log the token
+    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3000';
+    const resetUrl = `${frontendUrl}/reset-password/${resetToken}`;
+
+    // In development, log the token and URL
     logger.info(`Password reset requested for ${user.email}. Token: ${resetToken}`);
-    console.log(`[PASSWORD RESET] For user: ${user.email}, URL: http://localhost:3000/reset-password/${resetToken}`);
+    console.log(`[PASSWORD RESET] For user: ${user.email}, URL: ${resetUrl}`);
 
-    // TODO: Send actual email
-    // await NotificationService.sendPasswordResetEmail(user.email, resetToken);
+    // Send actual email via NotificationService
+    await NotificationService.sendPasswordResetEmail(user.email, resetToken);
 
-    res.status(200).json({
+    const response: ApiResponse = {
       success: true,
       message: 'If an account with that email exists, a reset link has been sent.'
-    } as ApiResponse);
+    };
+
+    // For development convenience, include reset info in the response
+    if (process.env.NODE_ENV === 'development') {
+      response.data = {
+        resetToken,
+        resetUrl
+      };
+    }
+
+    res.status(200).json(response);
   } catch (error) {
     logger.error('Forgot password error:', error);
     res.status(500).json({

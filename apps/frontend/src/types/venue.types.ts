@@ -32,6 +32,7 @@ export interface Venue {
   totalReviews: number;
   createdAt: string;
   updatedAt: string;
+  type: string;
 }
 
 export interface VenueSearchParams {

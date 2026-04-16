@@ -7,6 +7,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { AuthProvider } from '@/src/context/AuthContext';
 import { ThemeProvider } from '@/src/context/ThemeContext';
 import { SocketProvider } from '@/src/context/SocketContext';
+import "react-native-reanimated";
 import '@/global.css';
 
 // Prevent splash screen from auto-hiding
@@ -42,7 +43,7 @@ export default function RootLayout() {
               <Stack
                 screenOptions={{
                   headerShown: false,
-                  contentStyle: { backgroundColor: '#EFEEEA', paddingTop: 20 },
+                  contentStyle: { backgroundColor: '#EFEEEA' },
                 }}
               >
                 <Stack.Screen name="(auth)" options={{ headerShown: false }} />
@@ -65,7 +66,7 @@ export default function RootLayout() {
                   options={{ presentation: 'card', headerShown: true }}
                 />
               </Stack>
-              <StatusBar style='dark' />
+              <StatusBar style='light' />
             </SocketProvider>
           </AuthProvider>
         </ThemeProvider>

@@ -19,7 +19,7 @@ export function ArenaHeader({ imageUri, isFavorite, onToggleFavorite, className 
   return (
     <View className={cn("relative w-full h-[50%] overflow-hidden", className)}>
       <Image
-        source={{ uri: imageUri || 'https://placeholder.com/800x600' }}
+        source={imageUri ? { uri: imageUri } : require('@/assets/images/empty-stadium-field-football.jpg')}
         className="w-full h-full"
         resizeMode="cover"
       />

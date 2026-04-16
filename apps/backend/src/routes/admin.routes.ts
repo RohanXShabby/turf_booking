@@ -4,6 +4,7 @@ import {
   getUserById,
   updateUserStatus,
   getAllVenues,
+  createOrUpdateVenue,
   getAllBookings,
   getDashboardStats,
   updateSystemSettings
@@ -21,6 +22,8 @@ router.get('/users', getAllUsers);
 router.get('/users/:id', getUserById);
 router.put('/users/:id/status', updateUserStatus);
 router.get('/venues', getAllVenues);
+router.post('/venues', createOrUpdateVenue);
+router.put('/venues/:id', createOrUpdateVenue);
 router.get('/bookings', getAllBookings);
 router.put('/settings', authorize(UserRole.SUPER_ADMIN), updateSystemSettings);
 
