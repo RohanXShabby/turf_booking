@@ -14,6 +14,7 @@ import corsOptions from '@config/cors';
 import { errorHandler } from '@middleware/errorHandler';
 import { notFoundHandler } from '@middleware/notFoundHandler';
 import logger from '@utils/logger';
+import { setupCronJobs } from '@utils/cron';
 import { seedDeveloperAccount } from '@utils/seed';
 
 // Import routes
@@ -39,6 +40,7 @@ const PORT = process.env.PORT || 5000;
 // Connect to MongoDB
 connectDB().then(() => {
   seedDeveloperAccount();
+  setupCronJobs();
 });
 
 // Middleware

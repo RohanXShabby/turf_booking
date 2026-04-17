@@ -7,9 +7,7 @@ export const useSocket = (venueId?: string) => {
 
   useEffect(() => {
     // Initialize socket connection
-    const socket = io(API_CONFIG.BASE_URL.replace('/api/v1', ''), {
-      transports: ['websocket'],
-    });
+    const socket = io(API_CONFIG.BASE_URL.replace('/api/v1', ''));
 
     socketRef.current = socket;
 

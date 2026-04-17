@@ -1,0 +1,8 @@
+{
+  "provider": "ollama",
+  "model": "gemma",
+  "endpoint": "http://localhost:11434",
+  "shell": true,
+  "filesystem": true,
+  "auto_execute": true
+}

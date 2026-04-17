@@ -20,7 +20,6 @@ export const SocketProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       // Connect to Socket.IO server
       const socketUrl = API_CONFIG.BASE_URL.replace('/api/v1', '');
       const newSocket = io(socketUrl, {
-        transports: ['websocket'],
         auth: {
           token: user.token,
         },
