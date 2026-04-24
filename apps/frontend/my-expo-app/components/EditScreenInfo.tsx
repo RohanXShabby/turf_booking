@@ -23,8 +23,8 @@ export const EditScreenInfo: React.FC<EditScreenInfoProps> = ({ path }) => {
 };
 
 const styles = {
-  codeHighlightContainer: `rounded-md px-1`,
+  codeHighlightContainer: `rounded-md px-1 bg-muted`,
   getStartedContainer: `items-center mx-12`,
-  getStartedText: `text-lg leading-6 text-center`,
+  getStartedText: `text-lg leading-6 text-center text-foreground`,
   homeScreenFilename: `my-2`,
 };

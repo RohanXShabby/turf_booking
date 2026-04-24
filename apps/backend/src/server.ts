@@ -27,6 +27,7 @@ import groupMatchRoutes from '@routes/groupMatch.routes';
 import reviewRoutes from '@routes/review.routes';
 import adminRoutes from '@routes/admin.routes';
 import ownerRoutes from '@routes/owner.routes';
+import categoryRoutes from '@routes/category.routes';
 
 const app = express();
 const httpServer = createServer(app);
@@ -71,6 +72,7 @@ app.use(`/api/${API_VERSION}/group-matches`, groupMatchRoutes);
 app.use(`/api/${API_VERSION}/reviews`, reviewRoutes);
 app.use(`/api/${API_VERSION}/admin`, adminRoutes);
 app.use(`/api/${API_VERSION}/owner`, ownerRoutes);
+app.use(`/api/${API_VERSION}/categories`, categoryRoutes);
 
 io.on('connection', (socket) => {
   logger.info(`Client connected: ${socket.id}`);

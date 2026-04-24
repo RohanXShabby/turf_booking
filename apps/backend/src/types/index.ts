@@ -59,7 +59,8 @@ export enum GroupMatchStatus {
 export enum VenueStatus {
   ACTIVE = 'active',
   INACTIVE = 'inactive',
-  SUSPENDED = 'suspended'
+  SUSPENDED = 'suspended',
+  PENDING = 'pending'
 }
 
 // Pagination
@@ -88,6 +89,7 @@ export interface Location {
   city?: string;
   state?: string;
   zipCode?: string;
+  googleMapsUrl?: string;
 }
 
 // Time Slot

@@ -44,7 +44,8 @@ const locationSchema = new Schema({
   address: String,
   city: String,
   state: String,
-  zipCode: String
+  zipCode: String,
+  googleMapsUrl: String
 }, { _id: false });
 
 const venueSchema = new Schema<IVenue>(

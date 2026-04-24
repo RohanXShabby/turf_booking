@@ -163,10 +163,6 @@ export const login = async (req: AuthRequest, res: Response): Promise<void> => {
   }
 };
 
-/**
- * Change password (logged in)
- * POST /api/auth/change-password
- */
 export const changePassword = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
     const { currentPassword, newPassword } = req.body;
@@ -308,7 +304,6 @@ export const refreshToken = async (req: AuthRequest, res: Response): Promise<voi
   }
 };
 
-
 export const logout = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
     const userId = req.user?.id;
@@ -342,10 +337,6 @@ export const logout = async (req: AuthRequest, res: Response): Promise<void> => 
   }
 };
 
-/**
- * Verify email address
- * GET /api/auth/verify-email/:token
- */
 export const verifyEmail = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
     const { token } = req.params;
